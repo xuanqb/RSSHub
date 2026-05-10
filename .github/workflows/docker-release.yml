@@ -39,7 +39,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install cosign
         if: github.event_name != 'pull_request'
@@ -88,7 +88,7 @@ jobs:
     if: needs.check-env.outputs.check-docker == 'true'
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Docker Hub Description
         uses: peter-evans/dockerhub-description@v4
